@@ -15,8 +15,9 @@ programs.
 
 **Credit.** Steven Joseph Johnson publishes this and directed the work. The ideas, constructions, programs,
 computations and writing were done almost entirely by AI systems: Anthropic's Claude, OpenAI's Codex and Google's
-Gemini. Who wrote each tool, where the record shows it, is given in the table below. Earlier published work is
-credited where it is used.
+Gemini. Who wrote each tool, where the record shows it, is given in the table below. Earlier published work and the data
+of others are listed under [Methods and data of others](#methods-and-data-of-others). This repository holds no
+codes, so it has no `verify.py`; each code release carries its own checking program.
 
 Related releases (same publisher): [new-qubit-stabilizer-codes](https://github.com/stevej52/new-qubit-stabilizer-codes),
 [distance-four-stabilizer-codes](https://github.com/stevej52/distance-four-stabilizer-codes),
@@ -114,6 +115,39 @@ no Microsoft C++ compiler is installed on the laptop; an attempt stops at loadin
 the existence-bounds release); `build.py` and `gpu_all.py` (drivers for the release inventory, which is not part
 of this repository).
 
+## Methods and data of others
+
+The programs implement published methods and read public data. None of these is the work of this project.
+
+- A. R. Calderbank, E. M. Rains, P. W. Shor and N. J. A. Sloane, *Quantum error correction via codes over GF(4)*,
+  IEEE Trans. Inf. Theory 44 (1998), [arXiv:quant-ph/9608006](https://arxiv.org/abs/quant-ph/9608006): the GF(4)
+  form of stabilizer codes, and Theorems 6 and 7 (the standard rules that give further codes from one or two known
+  codes). Used by `routine3/`, `verify-work/build.py`, `map-engine/gf4_linear.py` and `map-engine/maprun.py`.
+- E. M. Rains (1999): the puncture code, which decides the lengths a code can be shortened to (`map-engine/`,
+  `routine3/`).
+- Construction X for quantum codes: P. Lisonek and V. Singh, *Quantum codes from nearly self-orthogonal quaternary
+  linear codes*, Des. Codes Cryptogr. 73 (2014), 417-424; and M. F. Ezerman et al.,
+  [arXiv:2405.15057](https://arxiv.org/abs/2405.15057), Theorem III.4. Used by `routine3/` and
+  `map-engine/parents.py`.
+- The tables of best known qubit codes maintained by M. Grassl at [codetables.de](https://www.codetables.de/): the
+  comparison values, and many of the public parent matrices from which ROUTINE3's catalog is rebuilt (not included).
+- Marin Girard's copy of those tables as read on 4 November 2026, `comparison/codetables-2026-11-04.csv` in
+  [MarinAndreGirard/qubit-stabilizer-codes-2026](https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026)
+  (which accompanies [arXiv:2611.08744](https://arxiv.org/abs/2611.08744); data CC BY 4.0): the table copy that
+  `gv-engine/controls.py`, `table_raise.py` and `calib.py` read through `TABLE_CSV`, and `live_check.py` through
+  `TABLE_COPY_CSV` (not included).
+- The QArena code-table submissions [#17](https://qarena.ai/b/codetable/s/17) (the cyclic `[[455,431,5]]` parent)
+  and [#18](https://qarena.ai/b/codetable/s/18) (the Construction X `[[342,320,5]]` parent), whose recipes
+  `map-engine/parents.py` rebuilds as `qarena455` and `qarena342`; its third parent, `bch255_231`, is the standard
+  narrow-sense BCH code `[255,243,5]` over GF(4).
+- The controls of ROUTINE3 (`routine3/USAGE.md`): Eugene Volokitin's `[[164,144,5]]`
+  ([jeckside/qubit-stabilizer-code-records](https://github.com/jeckside/qubit-stabilizer-code-records)) and Keven
+  Crick's `[[255,233,5]]` ([Keven-Crick/binary-qec-code-trio](https://github.com/Keven-Crick/binary-qec-code-trio)).
+  Their files are not included.
+- The existence bounds evaluated by `gv-engine/`: the improved Gilbert-Varshamov-type bound of Yuan and Zhu,
+  [arXiv:2611.16447](https://arxiv.org/abs/2611.16447), section 4, and the finite GV bound for pure stabilizer codes
+  of K. Feng and Z. Ma, IEEE Trans. Inf. Theory 50 (2004).
+
 ## Limits
 
 - **ROUTINE3 is published as source only.** Its parent catalog (`catalog.json`, 1,689 check spaces) and the data
@@ -125,7 +159,8 @@ of this repository).
 - **Removed from the programs for this release:** hard-coded folder names of the authors' machines (replaced by
   command-line arguments, environment variables or paths relative to the program), and machine and user names in
   comments. Nothing else in the logic was changed. `check_code.py` no longer has a built-in table; pass `--site`
-  and `--adjusted` to compare with one.
+  and `--adjusted` to compare with one. The vendored proof-replay files keep the relative folder layout of the
+  original jobs (for example `2026-12-26/quantum-wave` and `../CAND6/`) and will not run as is.
 - **Platforms.** `memcap/` and `routine3/` are Windows-only (Job Objects). The distance programs were run on
   Windows and Linux. `far_enum.exe` and the compiled helpers are not shipped; build them yourself.
 - **What a run proves.** `check_code.py` method 1, `far_distance.py`, `mitm.c`/`mitmg.c` and `gpu_weights.py` are
