@@ -131,11 +131,13 @@ The programs implement published methods and read public data. None of these is 
   `map-engine/parents.py`.
 - The tables of best known qubit codes maintained by M. Grassl at [codetables.de](https://www.codetables.de/): the
   comparison values, and many of the public parent matrices from which ROUTINE3's catalog is rebuilt (not included).
-- Marin Girard's copy of those tables as read on 4 November 2026, `comparison/codetables-2026-11-04.csv` in
-  [MarinAndreGirard/qubit-stabilizer-codes-2026](https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026)
-  (which accompanies [arXiv:2611.08744](https://arxiv.org/abs/2611.08744); data CC BY 4.0): the table copy that
+- Marin Girard's snapshot of codetables.de taken 4 November 2026 (`comparison/codetables-2026-11-04.csv` in his
+  repository [MarinAndreGirard/qubit-stabilizer-codes-2026](https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026),
+  which accompanies [arXiv:2611.08744](https://arxiv.org/abs/2611.08744) and is MIT for code and CC BY 4.0 for his
+  own codes and data; the snapshot itself is Markus Grassl's published data and is not covered by those licences):
+  the table copy that
   `gv-engine/controls.py`, `table_raise.py` and `calib.py` read through `TABLE_CSV`, and `live_check.py` through
-  `TABLE_COPY_CSV` (not included).
+  `TABLE_COPY_CSV` (not included). Single cell values from it are quoted as cited facts.
 - The QArena code-table submissions [#17](https://qarena.ai/b/codetable/s/17) (the cyclic `[[455,431,5]]` parent)
   and [#18](https://qarena.ai/b/codetable/s/18) (the Construction X `[[342,320,5]]` parent), whose recipes
   `map-engine/parents.py` rebuilds as `qarena455` and `qarena342`; its third parent, `bch255_231`, is the standard
