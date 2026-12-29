@@ -173,7 +173,7 @@ def carry(rawb, pure, nmax=NMAX):
 
 def best_published(nmax=NMAX):
     """Per cell: carried value of every used bound, best_published_d, the names attaining it, and a flag when the
-    value rests on the k = 2 range of Feng-Ma or on its n odd, k = 1 case."""
+    value rests on the k = 2 range of Feng-Ma, on its n odd, k = 1 case, or on one or the other of the two."""
     raw = raw_all(nmax)
     car = {nm: carry(raw[nm], PURE[nm], nmax) for nm in raw}
     out = {}
@@ -184,10 +184,14 @@ def best_published(nmax=NMAX):
         strict = max([car[nm][key] for nm in USED if nm not in ('fm',) and car[nm][key] is not None]
                      + [car['fm_strict'][key] or 1, 1])
         no_k1 = max([car[nm][key] for nm in USED if nm != 'fm_k1' and car[nm][key] is not None] + [1])
+        neither = max([car[nm][key] for nm in USED if nm not in ('fm', 'fm_k1') and car[nm][key] is not None]
+                      + [car['fm_strict'][key] or 1, 1])
         flags = []
         if strict < b:
             flags.append('rests on the Feng-Ma range k = 2')
         if no_k1 < b:
             flags.append('rests on the Feng-Ma n odd, k = 1 case (one restatement)')
+        if neither < b and not flags:
+            flags.append('rests on the Feng-Ma range k = 2 or its n odd, k = 1 case (either suffices)')
         out[key] = dict(vals=vals, best=b, by=by, flag='; '.join(flags))
     return out, raw, car
