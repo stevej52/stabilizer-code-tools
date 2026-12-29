@@ -36,7 +36,7 @@ All matrix files use one check (stabilizer generator) per line, written with the
 | [`distance/`](distance) | `check_code.py`: exact distance by two separate methods (matching halves of a logical operator by their syndromes, in `qdist.py`; and plain counting up to a budget), with an optional comparison against a table of bounds you supply. `far_distance.py` with `far_enum.cs`: proves "no logical operator of weight <= t" for long codes of high distance, where the first program runs out of memory, and lists the operators at the distance. | Anthropic's Claude, 24 to 26 December 2026 (model version not recorded in the files) | yes (Python 3.8+; `far_enum.cs` needs the .NET Framework C# compiler, part of Windows) |
 | [`routine3/`](routine3) | ROUTINE3: for a candidate matrix and `n k d`, the map lookup and the three routine tests (shortening, added checks, Construction X with one or two restored sites) against a catalog of known parents. See [`routine3/USAGE.md`](routine3/USAGE.md). | OpenAI's Codex, 28 December 2026; the `vendor/` parts come from four earlier Codex jobs of the same day | **no**: needs the parent catalog, vendored data and compiled helpers, which are not included (Limits) |
 | [`map-engine/`](map-engine) | The shortening engine of the map: for a long parent code, its puncture space (Rains), every length <= 256 it can be cut to and the true rank of each cut (`mapeng.cpp`, driver `maprun.py`); `parents.py` rebuilds public parents from their published recipes (cyclic GF(4) codes, Construction X); `families.py` lists standard BCH families; `gf4_linear.py` tests GF(4)-linearity. | a Claude helper, 28 December 2026 (model not recorded) | partly: the Python parts yes; `mapeng.cpp` needs a C++17 compiler (it was built and run on a Linux server) |
-| [`gv-engine/`](gv-engine) | Exact finite evaluation of the improved Gilbert-Varshamov-type bound of Yuan and Zhu (arXiv:2611.16447, section 4) and of the plain quantum GV bound, for every cell of the qubit table up to n = 256 (`yz_bound.py`, `engine.py`, `table_raise.py`), with tests and controls. The data it produced are in [qubit-code-table-existence-bounds](https://github.com/stevej52/qubit-code-table-existence-bounds). | a Claude Opus 5.5 helper, 28 December 2026; the "mode A" and "mode B" formulas follow an earlier reading of the paper by OpenAI's Codex | yes (Python 3.8+, standard library) |
+| [`gv-engine/`](gv-engine) | Exact finite evaluation of the improved Gilbert-Varshamov-type bound of Yuan and Zhu (arXiv:2611.16447, section 4) and of the plain quantum GV bound, for every cell of the qubit table up to n = 256 (`yz_bound.py`, `engine.py`, `table_raise.py`), with tests and controls; and the published finite bounds of Feng-Ma, Yuan-Zhu Theorem A.1, KKKS Lemma 30 and Jin-Xing, carried by CRSS Theorem 6 (`published.py`, `add_published.py`, `test_published.py`, added in this version by Claude Opus 5.5 helpers). The data it produced are in [qubit-code-table-existence-bounds](https://github.com/stevej52/qubit-code-table-existence-bounds). | a Claude Opus 5.5 helper, 28 December 2026; the "mode A" and "mode B" formulas follow an earlier reading of the paper by OpenAI's Codex | yes (Python 3.8+, standard library) |
 | [`memcap/`](memcap) | `run_capped.py`: runs any program, with all its child processes, under one hard limit on committed memory (a Windows Job Object), and reports the exact peak. | a Claude Opus 5.5 helper, 28 December 2026 | yes (Windows, Python 3.8+, standard library) |
 | [`verify-work/`](verify-work) | The pre-release re-check of every matrix: `prep.py` (tests a file and writes the tables), `mitm.c` and `mitmg.c` (meet-in-the-middle proof that no logical operator of weight <= a + b exists, two orders), `witcheck.py` (independent test of one claimed logical operator), `build.py` (builds derived matrices by the one-step rules), `gpu_all.py` with `gpu/gpu_weights.py` and `gpu/weights_kernel.cl` (exact distance from the full weight count of the stabilizer group, on a graphics card through OpenCL), `run_jobs.py` and `run_jobs2.py` (restartable job runners for a Linux server). | a Claude helper, 26 December (`gpu_weights.py`) and 28 to 29 December 2026 (the rest); model not recorded in the files | yes, except `mitm.c` and `mitmg.c`, which need a C compiler with OpenMP (they were run on a Linux server with gcc) |
 
@@ -97,6 +97,7 @@ codes were the [[5,1,3]] code, Steane's [[7,1,3]] code and the [[31,10,7]], [[32
 | distance | `far_distance.py code_32_9_8.txt --upto 7 --witness <stored weight-8 witness>` (after building `far_enum.exe` with `csc`) | no logical operator of weight <= 7, witness of weight 8: distance exactly 8 | under 1 s, 40 MB |
 | gv-engine | `test_small.py` | all small checks passed; output identical to the record's | 0.7 s, 9 MB |
 | gv-engine | `test_engine.py` | output identical to the record's apart from one timing figure | 3.0 s, 10 MB |
+| gv-engine | `test_published.py` (added in this version) | the two Feng-Ma programs agree at all 16,129 cells in range; KKKS Lemma 31 gives the nonexistent `[[3,1,2]]`; Theorem A.1 at `k = 0` equals the self-dual count; carrying checks pass | 0.6 s, 24 MB |
 | gv-engine | `run_cases.py` (nine reference cases) | output identical to the record's apart from timing figures | 158 s, 99 MB |
 | gv-engine | `controls.py 36 36 44 52 64` with `TABLE_CSV` set to the map's table copy | 4,814 claims checked, 0 above the table's upper bound, 0 above its lower bound | 16 s, 14 MB |
 | map-engine | `parents.py pout qarena455 qarena342 bch255_231` | rebuilt [[455,431]], [[342,320]] and [[255,231]] check matrices, byte for byte the same (SHA-256) as the engine's stored files | under 1 s, 7 MB |
@@ -146,9 +147,20 @@ The programs implement published methods and read public data. None of these is 
   ([jeckside/qubit-stabilizer-code-records](https://github.com/jeckside/qubit-stabilizer-code-records)) and Keven
   Crick's `[[255,233,5]]` ([Keven-Crick/binary-qec-code-trio](https://github.com/Keven-Crick/binary-qec-code-trio)).
   Their files are not included.
-- The existence bounds evaluated by `gv-engine/`: the improved Gilbert-Varshamov-type bound of Yuan and Zhu,
-  [arXiv:2611.16447](https://arxiv.org/abs/2611.16447), section 4, and the finite GV bound for pure stabilizer codes
-  of K. Feng and Z. Ma, IEEE Trans. Inf. Theory 50 (2004).
+- The existence bounds evaluated by `gv-engine/`. The first version evaluated the plain quantum GV union bound and
+  the improved Gilbert-Varshamov-type bound of Yuan and Zhu, [arXiv:2611.16447](https://arxiv.org/abs/2611.16447),
+  section 4. Added in this version (`published.py`, `add_published.py`, `test_published.py`, written by two
+  independent Claude Opus 5.5 helpers and merged by Claude Opus 5.5), the published finite bounds:
+  - K. Feng and Z. Ma, IEEE Trans. Inf. Theory 50 (2004), Theorem 1.4 (original not read, paywalled; used as restated
+    by Galindo and Hernando, arXiv:1403.4060, by Yuan and Zhu, arXiv:2601.18590, Lemma 2.4, and by Aswanth and
+    Kashyap, arXiv:2610.14192), and its `n` odd, `k = 1` case (one restatement only);
+  - Yuan and Zhu, [arXiv:2601.18590](https://arxiv.org/abs/2601.18590), Theorem A.1;
+  - Ketkar, Klappenecker, Kumar and Sarvepalli (2006, arXiv:quant-ph/0508070), Lemma 30. Their Lemma 31 is evaluated
+    but not used: read with `k >= 1` it gives `[[3,1,2]]`, which does not exist;
+  - Jin and Xing (ISIT 2011, arXiv:1308.3578), Corollary 4.3.
+
+  Each is carried to neighbouring cells by CRSS 1998 Theorem 6. The results are in
+  [qubit-code-table-existence-bounds](https://github.com/stevej52/qubit-code-table-existence-bounds).
 
 ## Limits
 
