@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these programs, please cite this record."
+title: "Tools for checking and screening qubit stabilizer codes"
+type: software
+authors:
+  - family-names: Johnson
+    given-names: Steven Joseph
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/stevej52/stabilizer-code-tools"
+abstract: "Programs used in a computer search for qubit stabilizer codes [[n,k,d]] (24 to 29 December 2026): exact distance programs (matching halves, plain counting, a long-code prover with a C# counting kernel, a meet-in-the-middle prover in C, and a full stabilizer weight count on a graphics card), ROUTINE3 (a screen for whether a candidate follows from a known code by shortening, added checks or Construction X; source only, its parent catalog is not included), the shortening engine of the code map, an exact finite evaluation of the Gilbert-Varshamov-type bound of Yuan and Zhu (arXiv:2611.16447), and a memory-capped launcher for Windows. The work was directed by the publisher and done almost entirely by AI systems (Anthropic's Claude, OpenAI's Codex, Google's Gemini); the README names who wrote each tool where the record shows it, how each was tested, and its limits."
+keywords:
+  - quantum error correction
+  - stabilizer codes
+  - minimum distance
+  - code tables
+  - Gilbert-Varshamov bound
